@@ -1,0 +1,92 @@
+﻿<Window
+    x:Class="WPFLiquidGlass.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WPFLiquidGlass"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="液态玻璃测试"
+    Width="1920"
+    Height="1080"
+    Loaded="Window_Loaded"
+    mc:Ignorable="d">
+    <Grid x:Name="MainRoot">
+        <Image
+            x:Name="BgImage"
+            Source="https://picsum.photos/1200/800"
+            Stretch="UniformToFill" />
+        <StackPanel />
+
+        <Border
+            x:Name="MainBorder"
+            Width="380"
+            Height="230"
+            Background="Transparent"
+            BorderThickness="2"
+            CornerRadius="42"
+            MouseDown="GlassBorder_MouseDown"
+            SizeChanged="MainBorder_SizeChanged">
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="0" Color="#B2FFFFFF" />
+                    <GradientStop Offset="0.4" Color="#00FFFFFF" />
+                    <GradientStop Offset="0.6" Color="#00FFFFFF" />
+                    <GradientStop Offset="1" Color="#4CFFFFFF" />
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+
+            <Border.Effect>
+                <DropShadowEffect
+                    BlurRadius="15"
+                    Opacity="0.3"
+                    ShadowDepth="0"
+                    Color="White" />
+            </Border.Effect>
+
+            <Border.OpacityMask>
+                <VisualBrush>
+                    <VisualBrush.Visual>
+                        <Border
+                            Width="{Binding ActualWidth, ElementName=MainBorder}"
+                            Height="{Binding ActualHeight, ElementName=MainBorder}"
+                            Margin="1"
+                            Background="Black"
+                            CornerRadius="{Binding CornerRadius, ElementName=MainBorder}" />
+                    </VisualBrush.Visual>
+                </VisualBrush>
+            </Border.OpacityMask>
+
+            <Grid x:Name="ShaderContainer">
+                <Border x:Name="GlassRect" CornerRadius="52">
+                    <Border.Effect>
+                        <local:LiquidGlassEffect
+                            x:Name="MyEffect"
+                            EffectWidth="12"
+                            RefractionPower="0.1" />
+                    </Border.Effect>
+                    <Border.Background>
+                        <VisualBrush
+                            x:Name="EffectInputBrush"
+                            Stretch="None"
+                            ViewboxUnits="Absolute"
+                            Visual="{Binding ElementName=BgImage}" />
+                    </Border.Background>
+                </Border>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="42"
+                        FontWeight="Thin"
+                        Foreground="White"
+                        Text="液态" />
+                    <TextBlock
+                        FontSize="42"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="玻璃" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
